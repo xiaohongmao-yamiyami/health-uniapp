@@ -1,0 +1,89 @@
+<view class="container">
+	<view class="box-1">
+	 <van-cell-group>
+	  <van-cell title="身高" value="{{higth||'~~'}}cm" is-link size="large" bind:tap="onClickH"/>
+		<van-cell title="体重" value="{{wegith||'~~'}}kg" is-link size="large" bind:tap="onClickW" />
+		<van-cell title="过敏" value="{{allergy}}" is-link size="large" bind:tap="onClickGM"/>
+		<van-cell title="是否患病" value="{{boolIll}}" is-link size="large" bind:tap="onClickB"/>
+		<van-cell title="患病" wx:if="{{showYesIllPop}}" value="{{ill||'~~'}}" is-link size="large" bind:tap="onClickI"/>
+	 </van-cell-group>
+	</view>
+	<view class="title">目标状态</view>
+	<view class="box-2">
+	<van-cell-group>
+	  <van-cell title="身高" bind:tap="onClickH2" value="{{higth2||'~~'}}cm" is-link size="large"/>
+		<van-cell title="体重" bind:tap="onClickW2" value="{{wegith2||'~~'}}kg " is-link size="large"/>
+		<van-cell title="病情" wx:if="{{showYesIllPop}}" bind:tap="onClickB2" value="{{ill2||'~~'}}" is-link size="large"/>
+	 </van-cell-group>
+	</view>
+</view>
+<!---弹窗-->
+<view class="higth-pop" wx:if="{{showHeigthPop}}">
+<text class="title2">单位：cm</text>
+ <input class="input-h" placeholder="请输入您的身高" type="digit" value="{{inputHeight}}" bindinput="onHeightInput"/>
+ <view class="butoon-box">
+  <button class="no-higth" bind:tap="noHigth">取消</button>
+	<button class="yes-higth" bind:tap="yesHight">确定</button>
+ </view>
+</view>
+
+<view class="wegith-pop" wx:if="{{showWegithPop}}">
+<text class="title2">单位：kg</text>
+ <input class="input-w" placeholder="请输入您的体重" type="digit" value="{{inputWegith}}" bindinput="onWegithInput"/>
+ <view class="butoon-box">
+  <button class="no-wegith" bind:tap="noWegith">取消</button>
+	<button class="yes-wegith" bind:tap="yesWegith">确定</button>
+ </view>
+</view>
+<!-------------->
+<view class="higth-pop" wx:if="{{showHeigthPop2}}">
+<text class="title2">单位：cm</text>
+ <input class="input-h" placeholder="请输入您的目标身高" type="digit" value="{{inputHeight2}}" bindinput="onHeightInput2"/>
+ <view class="butoon-box">
+  <button class="no-higth" bind:tap="noHigth2">取消</button>
+	<button class="yes-higth" bind:tap="yesHight2">确定</button>
+ </view>
+</view>
+
+<view class="wegith-pop" wx:if="{{showWegithPop2}}">
+<text class="title2">单位：kg</text>
+ <input class="input-w" placeholder="请输入您的目标体重" type="digit" value="{{inputWegith2}}" bindinput="onWegithInput2"/>
+ <view class="butoon-box">
+  <button class="no-wegith" bind:tap="noWegith2">取消</button>
+	<button class="yes-wegith" bind:tap="yesWegith2">确定</button>
+ </view>
+</view>
+<!------->
+<view class="allergy-pop" wx:if="{{showAllergyPop}}">
+<text class="title2">过敏物</text>
+ <input class="input-a" placeholder="请输入您的过敏物" type="text" value="{{inputallergy}}" bindinput="onAllergyInput"/>
+ <view class="butoon-box">
+  <button class="no-allergy" bind:tap="noAllergy">取消</button>
+	<button class="yes-allergy" bind:tap="yesAllergy">确定</button>
+ </view>
+</view>
+
+<view class="ill-box" wx:if="{{showBoolIllPop}}">
+ <button class="yes-ill" bind:tap="yseIll">是</button>
+ <button class="no-ill" bind:tap="noIll">否</button>
+</view>
+
+
+<view class="ill-pop" wx:if="{{showIllPop}}">
+<text class="title2">患病</text>
+ <input class="input-i" placeholder="请输入您的患病" type="text" value="{{inputIll}}" bindinput="onInputIll"/>
+ <view class="butoon-box">
+  <button class="no-ill2" bind:tap="noIll2">取消</button>
+	<button class="yes-ill2" bind:tap="yesIll2">确定</button>
+ </view>
+</view>
+
+<view class="ill-pop" wx:if="{{showIllPop2}}">
+<text class="title2">患病</text>
+ <input class="input-i" placeholder="请输入您的希望恢复成什么样" type="text" value="{{inputIll2}}" bindinput="onInputIll2"/>
+ <view class="butoon-box">
+  <button class="no-ill2" bind:tap="noIll3">取消</button>
+	<button class="yes-ill2" bind:tap="yesIll3">确定</button>
+ </view>
+</view>
+

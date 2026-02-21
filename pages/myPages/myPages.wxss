@@ -1,0 +1,363 @@
+.scrollable-content {
+  width: 100%;
+  height: 100%;
+}
+.navi-bar {
+  margin-top: 30rpx;
+  width: 100%;
+  z-index: 100rpx;
+  bottom: 0;
+  position: fixed;
+}
+#mine {
+  width: 100%;
+  min-height: 100%;
+  background-color: #eeeeee;
+}
+.head {
+  height: 30%;
+  width: 95%;
+  background-color: #a1dd8d;
+  margin: auto;
+}
+.head-box1 {
+  flex-direction: row;
+  display: flex;
+  width: 100%;
+}
+.image {
+  width: 150rpx;
+  height: 150rpx;
+  margin: 20rpx;
+  border-radius: 50%;
+}
+.nicheng {
+  color: white;
+  font-size: 32rpx;
+  /* margin-left: 50rpx; */
+  margin-top: 70rpx;
+}
+.image-a {
+  width: 60rpx;
+  height: 60rpx;
+  margin-top: 80rpx;
+  margin-left: 150rpx;
+}
+.line {
+  margin: auto;
+  width: 95%;
+  border-top: 4rpx solid white;
+  margin-top: 20rpx;
+}
+.line-box {
+  flex: 1;
+  display: -webkit-flex;
+  -webkit-flex-direction: row;
+  display: flex;
+  flex-direction: row;
+  margin-top: 60rpx;
+  justify-content: center;
+}
+.text1,
+.text2,
+.text3 {
+  color: #f3f3f3;
+  font-size: 30rpx;
+  margin: 0 10rpx;
+  margin-top: 10rpx;
+}
+.line1,
+.line2 {
+  border-left: 3rpx solid #f3f3f3;
+  height: 80rpx;
+  margin: 0 25rpx;
+}
+.body {
+  background-color: white;
+  width: 95%;
+  height: 15%;
+  border-radius: 20rpx;
+  margin: auto;
+  margin-top: 30rpx;
+}
+.body-box-context {
+  display: -webkit-flex;
+  -webkit-flex-direction: row;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+.box1,
+.box2,
+.box3,
+.box4 {
+  width: 150rpx;
+  height: 150rpx;
+  margin: 20rpx;
+  display: flex;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+.published-log,
+.history-log,
+.like-log,
+.collect-log {
+  width: 90rpx;
+  height: 90rpx;
+  margin: auto;
+}
+.published-text,
+.history-text,
+.like-text,
+.collect-text {
+  font-size: 30rpx;
+  text-align: center;
+  margin-top: 10rpx;
+  color: #929191;
+}
+.body-box-context2 {
+  background-color: white;
+  width: 95%;
+  height: 20%;
+  margin: auto;
+  margin-top: 30rpx;
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+.box-health {
+  width: 100%;
+  height: 100rpx;
+  display: flex;
+  flex-direction: row;
+  margin-top: 20rpx;
+  margin-bottom: 10rpx;
+}
+.test-log,
+.eatingPlan-log {
+  width: 100rpx;
+  height: 100rpx;
+}
+.test-text,
+.eatingPlan-text {
+  font-size: 30rpx;
+  margin-left: 100rpx;
+  margin-top: 30rpx;
+  color: #929191;
+}
+.enter-log1,
+.enter-log2 {
+  margin-top: 10rpx;
+  margin-left: 300rpx;
+  width: 60rpx;
+  height: 60rpx;
+}
+.line-box-health {
+  margin: auto;
+  border-top: 2rpx solid #a1dd8d;
+  margin-top: 20rpx;
+  width: 90%;
+}
+.body-box-context3 {
+  width: 95%;
+  height: 9%;
+  background-color: white;
+  margin: auto;
+  margin-top: 30rpx;
+  display: flex;
+  flex-direction: row;
+}
+.set-log {
+  width: 100rpx;
+  height: 100rpx;
+  margin: 10rpx;
+}
+.set-text {
+  color: #929191;
+  font-size: 30rpx;
+  margin-top: 40rpx;
+  margin-left: 80rpx;
+}
+.enter-log3 {
+  width: 60rpx;
+  height: 60rpx;
+  margin-left: 300rpx;
+  margin-top: 30rpx;
+}
+.body-box-context4 {
+  background-color: white;
+  width: 95%;
+  height: 20%;
+  margin: auto;
+  margin-top: 30rpx;
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+.box-login {
+  width: 100%;
+  height: 100rpx;
+  display: flex;
+  flex-direction: row;
+  margin-top: 15rpx;
+  margin-bottom: 5rpx;
+}
+.exit-log,
+.change-log {
+  width: 75rpx;
+  height: 75rpx;
+  margin: 10rpx;
+}
+.exit-text,
+.change-text {
+  font-size: 30rpx;
+  color: #929191;
+  margin-top: 15rpx;
+  margin-left: 100rpx;
+}
+.enter-log5,
+.enter-log4 {
+  margin-top: 10rpx;
+  margin-left: 300rpx;
+  width: 60rpx;
+  height: 60rpx;
+}
+.line-box-login {
+  margin: auto;
+  border-top: 2rpx solid #a1dd8d;
+  margin-top: 20rpx;
+  width: 90%;
+}
+
+/*~~~~~~~~~~~~~~~~~~~~~~~~~~~`*/
+.group1 {
+  width: 95%;
+  margin: auto;
+  margin-top: 30rpx;
+}
+.van-cell__left-icon-wrap image {
+  width: 60rpx !important; /* 调整宽度 */
+  height: 55rpx !important; /* 调整高度 */
+}
+.van-cell__title {
+  margin-left: 50rpx;
+  margin-top: 15rpx;
+}
+.group2 {
+  width: 95%;
+  margin: auto;
+  margin-top: 30rpx;
+}
+.group3 {
+  width: 95%;
+  margin: auto;
+  margin-top: 30rpx;
+}
+.login {
+  background-color: #a1dd8d;
+  font-weight: 300;
+  width: 200rpx;
+  height: 200rpx;
+  display: inline-block;
+  padding-top: 90rpx;
+  margin-left: 30rpx;
+  width: 280rpx;
+}
+
+/* 健康信息提示弹窗样式 */
+.health-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.health-popup {
+  width: 80%;
+  max-width: 600rpx;
+  background-color: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.2);
+  animation: health-popup-show 0.3s ease-out;
+}
+
+@keyframes health-popup-show {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-50rpx);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.health-popup-content {
+  padding: 60rpx 40rpx 40rpx;
+  text-align: center;
+}
+
+.health-icon {
+  width: 120rpx;
+  height: 120rpx;
+  margin: 0 auto 30rpx;
+  border-radius: 50%;
+  background-color: #f8f9fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.health-icon image {
+  width: 80rpx;
+  height: 80rpx;
+}
+
+.health-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  line-height: 1.4;
+}
+
+.health-desc {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 20rpx;
+}
+
+.health-popup-actions {
+  padding: 0 40rpx 40rpx;
+}
+
+.health-btn {
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #a1dd8d 0%, #39b864 100%);
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+  border-radius: 44rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 6rpx 16rpx rgba(161, 221, 141, 0.3);
+  transition: all 0.2s ease;
+}
+
+.health-btn:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(161, 221, 141, 0.4);
+  background: linear-gradient(135deg, #8bc67a 0%, #2d9452 100%);
+}

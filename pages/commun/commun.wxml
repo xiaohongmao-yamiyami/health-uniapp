@@ -1,0 +1,86 @@
+<view class="container">
+  <view class="top-box">
+   <image class="touXiang" src="{{avatar}}"></image>
+   <text class="nickName">{{nickName}}</text>
+   <button class="attention" style="width: 200rpx;">+关注</button>
+  </view>
+  <scroll-view scroll-y="true" class="content">
+  <view class="content-box" wx:if="{{postData}}">
+    <!-- 多图片显示 -->
+    <swiper wx:if="{{postData.type === 'images'}}" class="iamge" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{2000}}" duration="{{500}}">
+      <swiper-item wx:for="{{postData.media}}" wx:key="*this" wx:for-item="mediaItem">
+        <image src="{{mediaItem}}" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+    
+    <!-- 视频显示 -->
+    <video wx:elif="{{postData.type === 'video'}}" class="iamge" src="{{postData.media[0]}}" autoplay="{{true}}" controls="{{true}}" object-fit="cover"></video>
+    
+    <title class="titel">{{postData.title}}</title>
+    <text class="text">如此美味，超级无敌，无敌超级，超级超级超级超级超级超级超级超级超级,如此美味，超级无敌，无敌超级，超级超级超级超级超级超级超级超级超级</text>
+    <view class="tip-box">
+        <text class="tip" wx:for="{{postData.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+    <text class="time">2025-1-4</text>
+  </view>
+  <view class="review-box">
+    <text class="reviewNum">共{{comments.length}}条评论</text>
+    
+    <view class="re-box" wx:for="{{comments}}" wx:key="id">
+     <image src="{{item.userAvatar}}" class="re-image"></image>
+     <view class="re-box1">
+       <view class="box">
+        <text class="nickName2">{{item.userNickname}}</text>
+        <view class="box-btn">
+          <image src="{{item.isLiked ? '/images/已赞.png' : '/images/未赞.png'}}" class="good-btn" bindtap="onCommentLike" data-comment-id="{{item.id}}"></image>
+          <text class="goodNum">{{item.likeCount}}</text>
+      </view>
+      </view>
+        <text class="re-text">{{item.content}}</text>
+        <view class="rere-box">
+          <text class="time1">{{item.time}}</text>
+          <text class="review" bindtap="onReply" data-comment-id="{{item.id}}" data-reply-to="{{item.userNickname}}">回复 </text>
+        </view>
+        
+        <!-- 回复评论 -->
+        <view class="reply-box" wx:for="{{item.replies}}" wx:key="id" wx:for-item="reply">
+         <image src="{{reply.userAvatar}}" class="reply-image"></image>
+         <view class="re-box1">
+           <view class="box">
+            <text class="nickName2">{{reply.userNickname}}</text>
+            <image src="/images/回复箭头.png" class="reply-tip"></image>
+            <text class="nickName2">{{reply.replyTo}}</text>
+            <view class="box-btn">
+              <image src="{{reply.isLiked ? '/images/已赞.png' : '/images/未赞.png'}}" class="good-btn" bindtap="onCommentLike" data-comment-id="{{item.id}}" data-reply-id="{{reply.id}}"></image>
+              <text class="goodNum">{{reply.likeCount}}</text>
+          </view>
+          </view>
+            <text class="re-text">{{reply.content}}</text>
+            <view class="rere-box">
+              <text class="time1">{{reply.time}}</text>
+              <text class="review" bindtap="onReply" data-comment-id="{{item.id}}" data-reply-to="{{reply.userNickname}}">回复 </text>
+            </view>
+        </view>
+        </view>
+    </view>
+    </view>
+
+  </view>
+  </scroll-view>
+
+
+  <view class="bottom-box">
+      <input class="input" placeholder="{{currentReplyId ? '回复评论...' : '说点什么呢？'}}" value="{{inputContent}}" bindinput="onInputChange" bindconfirm="onSendComment"/>
+      <button class="send-btn" bindtap="onSendComment" style="width: 200rpx;">发送</button>
+      <view class="image-box">
+        <view class="like-box" bindtap="onLike">
+          <image src="{{isLiked ? '/images/喜欢.png' : '/images/未喜欢.png'}}" class="like"></image>
+          <text class="likeNum">{{likeCount}}</text>
+        </view>
+        <view class="collect-box" bindtap="onCollect">
+          <image src="{{isCollected ? '/images/收藏 -已收藏.png' : '/images/未收藏.png'}}" class="collect"></image>
+          <text class="collectNum">{{collectCount}}</text>
+        </view>
+      </view>
+  </view>
+</view>

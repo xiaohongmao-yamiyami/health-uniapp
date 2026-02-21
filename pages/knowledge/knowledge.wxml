@@ -1,0 +1,22 @@
+<!--pages/knowledge/knowledge.wxml-->
+<view class="knowledge-page">
+  <!-- 文章标题 -->
+  <view class="article-title">
+    <text>{{title}}</text>
+  </view>
+
+  <!-- 文章配图 -->
+  <view class="article-image">
+    <image src="{{img}}" mode="aspectFill" />
+  </view>
+
+  <!-- 文章内容 -->
+  <view class="article-content">
+    <text>{{content}}</text>
+  </view>
+
+  <!-- 发布时间 -->
+  <view class="publish-time">
+    <text>发布时间：{{publishTime}}</text>
+  </view>
+</view>

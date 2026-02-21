@@ -1,0 +1,23 @@
+
+<view class="container">
+ <input class="inputFood" type="text" placeholder="搜索关键词：{{searchKeyword}}" value="{{searchKeyword}}" disabled="true"/>
+
+ <!-- 加载中提示 -->
+ <view class="loading" wx:if="{{loading}}">
+   <text>搜索中...</text>
+ </view>
+ 
+ <!-- 搜索结果 -->
+ <scroll-view scroll-y="true" class="content" wx:if="{{!loading && foodList.length > 0}}">
+   <view class="box1" wx:for="{{foodList}}" wx:key="index" bind:tap="onFoodTap" data-name="{{item.name}}" data-image="{{item.image}}">
+	  <image class="image" src="{{item.image}}"></image>
+		<text class="text1">{{item.name}}</text>
+		<image class="enter1" src="/images/箭头.png"></image>
+	 </view>
+ </scroll-view>
+ 
+ <!-- 无搜索结果 -->
+ <view class="no-result" wx:if="{{!loading && foodList.length === 0}}">
+   <text>未找到相关食物信息</text>
+ </view>
+ </view>

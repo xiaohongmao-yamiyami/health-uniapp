@@ -1,0 +1,161 @@
+<!--pages/record/record.wxml-->
+<view class="record-page">
+  <!-- 顶部栏 -->
+  <view class="top-bar">
+    <view class="meal-selector" bindtap="showMealDropdown">
+      <text class="meal-text">{{mealType}}</text>
+      <text class="dropdown-arrow">▼</text>
+    </view>
+    <view class="search-bar">
+      <image class="search-icon" src="/images/搜索.png" />
+      <input 
+        class="search-input" 
+        placeholder="请输入食物名称" 
+        value="{{searchKeyword}}"
+        bindinput="onSearch"
+      />
+    </view>
+  </view>
+
+  <!-- 餐次选择下拉菜单 -->
+  <view class="meal-dropdown {{mealDropdownShow ? 'show' : ''}}" wx:if="{{mealDropdownShow}}">
+    <view 
+      class="meal-option {{mealType === item.value ? 'active' : ''}}" 
+      wx:for="{{mealOptions}}" 
+      wx:key="value"
+      bindtap="onMealChange"
+      data-value="{{item.value}}"
+    >
+      {{item.text}}
+    </view>
+  </view>
+
+  <!-- 主要内容区域 -->
+  <view class="main-content">
+    <!-- 左侧分类 -->
+    <view class="category-sidebar">
+      <view class="nutrition">
+        <view class="nutrition-text">蛋白质：{{totalProtein}}g</view>
+        <view class="nutrition-text">脂肪：{{totalFat}}g</view>
+        <view class="nutrition-text">碳水化合物：{{totalCarbohydrate}}g</view>
+      </view>
+      <view 
+        class="category-item {{mainActiveIndex === index ? 'active' : ''}}"
+        wx:for="{{foodCategories}}" 
+        wx:key="text"
+        bindtap="onCategoryClick"
+        data-index="{{index}}"
+      >
+        {{item.text}}
+      </view>
+    </view>
+
+    <!-- 右侧食物列表 -->
+    <scroll-view class="food-list" scroll-y="true">
+      <view 
+        class="food-item"
+        wx:for="{{currentFoodList}}" 
+        wx:key="id"
+        bindtap="onFoodClick"
+        data-food="{{item}}"
+      >
+        <view class="food-image">
+          <image src="{{item.img}}" mode="aspectFill" />
+        </view>
+        <view class="food-info">
+          <text class="food-name">{{item.text}}</text>
+          <text class="food-kcal">{{item.kcal}}kcal/100g</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部栏 -->
+  <view class="bottom-bar">
+    <view class="calorie-info" bindtap="showFoodList">
+      <text class="calorie-text">{{totalCal}}kcal/{{dailyCalorieTarget}}kcal</text>
+      <view class="food-count" wx:if="{{selectedFoods.length > 0}}">
+        <text>{{selectedFoods.length}}</text>
+      </view>
+    </view>
+    <button class="confirm-btn" bindtap="onConfirm">确定</button>
+  </view>
+
+  <!-- 食物详情弹窗 -->
+  <view class="overlay {{foodDetailShow ? 'show' : ''}}" bindtap="onCloseFoodDetail">
+    <view class="food-detail-popup" catchtap="stopPropagation">
+      <view class="food-info">
+        <view class="food-image">
+          <image src="{{selectedFood.img}}" mode="aspectFill" />
+        </view>
+        <view class="food-details">
+          <text class="food-name">{{selectedFood.text}}</text>
+          <text class="food-kcal">{{selectedFood.kcal}}kcal/100g</text>
+        </view>
+        <text class="arrow-icon" bind:tap="onFoodTap">▶</text>
+      </view>
+      
+      <view class="weight-input-section">
+        <view class="weight-display">
+          <text class="weight-text">{{currentWeight}}g</text>
+          <text class="calorie-text">~{{currentCalories}}kcal</text>
+        </view>
+      </view>
+      
+      <view class="input-section">
+        <view class="input-label">重量(g)</view>
+        <input 
+          class="weight-input"
+          type="number"
+          value="{{currentWeight}}"
+          bindinput="onWeightChange"
+          placeholder="请输入重量"
+        />
+      </view>
+      
+      <view class="action-section">
+        <button class="add-btn" bindtap="onAddFood">加入</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 食物列表弹窗 -->
+  <view class="overlay {{foodListShow ? 'show' : ''}}" bindtap="closeFoodList">
+    <view class="food-list-popup" catchtap="stopPropagation">
+      <view class="popup-header">
+        <text class="header-title">{{totalCal}}kcal/{{dailyCalorieTarget}}kcal</text>
+      </view>
+      
+      <scroll-view class="food-list-scroll" scroll-y="true">
+        <view 
+          class="food-item-card" 
+          wx:for="{{selectedFoods}}" 
+          wx:key="id"
+          bindtap="onEditFood"
+          data-index="{{index}}"
+        >
+          <view class="food-item-left">
+            <view class="food-image">
+              <image src="{{item.img}}" mode="aspectFill" />
+            </view>
+            <view class="food-info">
+              <text class="food-name">{{item.text}}</text>
+              <text class="food-kcal">{{item.kcal}}kcal/100g</text>
+            </view>
+          </view>
+          <view class="food-item-right">
+            <text class="food-calories">{{item.calories}}kcal</text>
+            <view 
+              class="delete-btn" 
+              bindtap="onDeleteFood" 
+              data-index="{{index}}"
+              catchtap="onDeleteFood"
+            >
+              <text class="delete-icon">×</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

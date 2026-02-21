@@ -1,0 +1,29 @@
+<view class="container">
+	<!-- <button wx:if="{{!avatarUrl}}" class="login" class="login-image">授权登录</button> -->
+	<view wx:if="{{isLogin}}" class="content">
+		<image src="{{avatarUrl}}" class="image" binderror="onImageError" bindload="onImageLoad"></image>
+		<view class="name">{{nickName}}</view>
+    </view>
+	<!-- <input wx:else type="nickname" class="input" bindblur="onInputBlur" placeholder="（限9个字)"maxlength="9"/> -->
+	<button wx:else bind:tap="onClickLogin">去登陆</button>
+</view>
+
+
+<view class="pop-root" hidden="{{isHidden}}">
+   <view class="pop-content">
+		<view class="pop-tip">授权登录弹窗</view>
+		<button class="pop-avar" open-type="chooseAvatar" 
+	bindchooseavatar="getAvatar">
+	<image wx:if="{{avatarUrl}}" src="{{avatarUrl}}" class="pop-image" binderror="onImageError" bindload="onImageLoad"></image>
+	<view wx:else>获取头像</view>
+	</button>
+	<input type="nickname" class="input" bindblur="onInputBlur" placeholder="获取昵称（限9个字)"maxlength="9"/>
+	<view class="btn-box">
+		<view class="btn" bind:tap="popNo">取消</view>
+	  <view class="btn-yes" bind:tap="popYes">确定</view>
+	</view>
+   </view>
+</view>
+<!-- <view class="pop">
+	<text wx:if="{{avatarUrl}}&&{{nickName}}" class="pop-text">授权登录成功！</text>
+</view> -->

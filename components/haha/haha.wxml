@@ -1,0 +1,2 @@
+<view class="moree" wx:if="{{nihao===0}}">▼</view>
+<view class="less" wx:elif="{{nihao===1}}">▲</view>

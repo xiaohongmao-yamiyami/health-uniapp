@@ -1,0 +1,205 @@
+.container{
+	width: 100%;
+	height: 100vh;
+	min-height: 310%;
+	background-color: #eeeeee;
+	display: flex;
+	flex-direction: column;
+	padding: 20rpx 0 50rpx 0;
+	/* height: calc(100vh - 150rpx); */
+}
+.input{
+	width: 80%;
+	border: 4rpx solid #a1dd8d;
+	border-radius: 20rpx;
+	margin: 30rpx auto;
+	padding: 20rpx;
+	background-color: white;
+}
+.box1{
+	width: 90%;
+	margin: 0 auto 50rpx auto;
+}
+.title-hot{
+	font-size: 40rpx;
+	font-weight: 600;
+	margin-bottom: 30rpx;
+	display: block;
+}
+.image-hot{
+	width: 100%;
+	height: 400rpx;
+	border-radius: 20rpx;
+}
+.image-hot swiper-item image{
+	width: 100%;
+	height: 100%;
+	border-radius: 20rpx;
+}
+.box2{
+	width: 90%;
+	margin: 0 auto;
+}
+.community-text{
+	font-size: 40rpx;
+	font-weight: 600;
+	margin-bottom: 30rpx;
+	display: block;
+}
+.kind-but{
+	background-color: #d1cccc;
+	position: absolute;
+	right: 5%;
+	top: 0;
+}
+.community-box{
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	margin-top: 150rpx;
+}
+.box2-1{
+	width: 100%;
+	height: 600rpx;
+	background-color: white;
+	margin-bottom: 50rpx;
+	border-radius: 20rpx;
+	overflow: hidden;
+	position: relative;
+}
+.image-community{
+	width: 100%;
+	height: 400rpx;
+	display: block;
+	border-radius: 20rpx 20rpx 0 0;
+}
+.image-community swiper-item image{
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 20rpx 20rpx 0 0;
+}
+.image-community video{
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 20rpx 20rpx 0 0;
+}
+.community-title{
+	position: absolute;
+	left: 5%;
+	top: 420rpx;
+	font-size: 35rpx;
+	color: #333;
+	font-weight: 500;
+}
+.tip-box{
+	margin-top: 100rpx;
+	margin-left: 5%;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+}
+.tip{
+	margin-left: 30rpx;
+	margin-bottom: 20rpx;
+	padding: 8rpx 16rpx;
+	border-radius: 20rpx;
+	background-color: #d1cccc;
+	display: inline-block;
+	white-space: nowrap;
+	color: white;
+}
+.tip-text{
+	color: #333;
+	font-size: 24rpx;
+	white-space: nowrap;
+}
+.kind-pop{
+	width: 100%;
+	height: 700rpx;
+	position: absolute;
+	top:0;
+	background-color: white;
+	z-index: 100;
+}
+.kind-title{
+	margin-left: 40%;
+	font-size: 45rpx;
+	font-weight: 700;
+}
+.hide-pop{
+	position: absolute;
+	right: 0;
+	font-size: 50rpx;
+}
+.title-box{
+	display: flex;
+	flex-direction: row;
+}
+.kind-tilte-box{
+	width: 20%;
+	display: flex;
+	flex-direction: column;
+	border-right:3rpx solid #929191 ;
+	margin-left: 20rpx;
+}
+.kind-tip-box{
+	width: 70%;
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	margin-left: 200rpx;
+	margin-top: -550rpx;
+}
+.kind-tip-box .tip{
+	width: auto;
+	height: auto;
+	background-color: #d1cccc;
+	margin: 20rpx;
+	border-radius: 20rpx;
+	padding: 8rpx 16rpx;
+	white-space: nowrap;
+	display: inline-block;
+	color: white;
+}
+.kind-title1{
+	font-size: 38rpx;
+	margin-top: 30rpx;
+	padding: 10rpx 20rpx;
+	border-radius: 10rpx;
+}
+.kind-title1.active{
+	background-color: #a1dd8d;
+	color: white;
+}
+.sreach-tip{
+	background-color: #a1dd8d;
+	color: white;
+	padding: 10rpx;
+	position: absolute;
+}
+.box-btn{
+	display: flex;
+	flex-direction: row;
+	position: absolute;
+	top:300rpx;
+	left:500rpx
+}
+.like-box,.collect-box{
+	display: flex;
+	flex-direction: column;
+	margin-left: 15rpx;
+}
+.like,.collect{
+	width: 60rpx;
+	height: 60rpx;
+}
+.likeNum,.collectNum{
+	color:#929191;
+}
+.post{
+	color: white;
+	background-color: #a1dd8d;
+	margin-bottom: 50rpx;
+}

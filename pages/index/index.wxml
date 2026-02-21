@@ -1,0 +1,242 @@
+<view class="background"></view>
+<view class="hostContainer">
+    <scroll-view scroll-y="true" class="content">
+        <view class="toDay">
+            <text class="day">{{dayOfWeek}}</text>
+            <text class="date">{{today}}</text>           
+        </view>
+        <view class="calendar-page" wx:if="{{bigCalenderShow}}">
+            <view class="moree" bind:tap="changeBigCalender">▲</view>
+            <view class="calendar">
+                <view class="month-row">{{nowMonth}}月</view>
+                <view class="week-row">
+                    <view class="week-item" wx:for="{{week}}" wx:key="index">{{item}}</view>
+                </view>
+                <view class="day-row" wx:for="{{totalDay}}" wx:for-item="item" wx:for-index="index" wx:key="index">
+                    <view wx:for="{{item}}" wx:for-item="subItem" wx:for-index="subIndex" wx:key="subIndex"
+                        class="day-item {{subItem.today?'day-today':''}}">
+                        <text>{{subItem.day}}</text>
+                    </view>
+                </view>
+                <view class="btn-row">
+                    <text bindtap="changeDate" data-type="preYear">＜年</text>
+                    <text bindtap="changeDate" data-type="preMonth">＜月</text>
+                    <view>{{nowYear + "-" + (nowMonth >= 10? nowMonth : "0" + nowMonth)}}</view>
+                    <text bindtap="changeDate" data-type="nextMonth">月＞</text>
+                    <text bindtap="changeDate" data-type="nextYear">年＞</text>
+                </view>
+            </view>
+        </view>
+        <view class="part top">
+            <view class="topT" wx:if="{{!bigCalenderShow}}">
+                <view class="sCalendar" scroll-x="true">
+                    <view wx:for="{{days}}" wx:key="index" class="{{item==day?'today':'dayItem'}}">
+                        {{item}}
+                    </view>
+                </view>
+                <view class="more" bind:tap="changeBigCalender">▼</view>
+            </view>
+            <view class="topB">
+                <view class="topBT">今日摄入≈</view>
+                <view class="topBM">
+                    <text class="totalEat">{{todayEat}}</text>
+                    <text class="unit">kcal</text>
+                </view>
+                <view class="topBB">
+                    <view class="face">
+                        <image class="faceImg" src="{{faceImg}}" style="left: {{caloriePercentage}}%;" />
+                    </view>
+                    <view class="rainbow"></view>
+                </view>
+            </view>
+        </view>
+        <view class="center">
+            <view class="part centerL">
+                <view class="centerLT" bind:tap="onGreetTap">
+                    可摄入：{{canEat}}kcal
+                </view>
+                <view class="centerLB">
+                    已超出：{{overEat}}kcal
+                </view>
+            </view>
+            <view class="part centerR">
+                <centerRT>
+                    <text class="three">蛋白质</text>
+                    <view class="proCon">
+                        <view class="progressB">
+                            <view class="progressF" style="width: {{proteinPercentage}}%;"></view>
+                        </view>
+                        <text class="proT">{{totalProtein}}/{{maxProtein}}</text>
+                    </view>
+                </centerRT>
+                <centerRM>
+                    <text class="three">脂肪</text>
+                    <view class="proCon">
+                        <view class="progressB">
+                            <view class="progressF" style="width: {{fatPercentage}}%;"></view>
+                        </view>
+                        <text class="proT">{{totalFat}}/{{maxFat}}</text>
+                    </view>
+                </centerRM>
+                <centerRB>
+                    <text class="three">碳水化合物</text>
+                    <view class="proCon">
+                        <view class="progressB">
+                            <view class="progressF" style="width: {{carbohydratePercentage}}%;"></view>
+                        </view>
+                        <text class="proT">{{totalCarbohydrate}}/{{maxCarbohydrate}}</text>
+                    </view>
+                </centerRB>
+            </view>
+        </view>
+        <view class="part centerB" wx:if="{{!bigCenterShow}}">
+            <view class="centerBItem">
+                <image class="centerBImg" src="/images/早餐.png" />
+                <text class="centerBText">早餐</text>
+                <text class="centerBNum">{{zaocanKcal}}kcal</text>
+            </view>
+            <view class="centerBItem">
+                <image class="centerBImg" src="/images/午餐.png" />
+                <text class="centerBText">午餐</text>
+                <text class="centerBNum">{{wucanKcal}}kcal</text>
+            </view>
+            <view class="centerBItem">
+                <image class="centerBImg" src="/images/晚餐.png" />
+                <text class="centerBText">晚餐</text>
+                <text class="centerBNum">{{wancanKcal}}kcal</text>
+            </view>
+            <view class="centerBItem">
+                <image class="centerBImg" src="/images/其他.png" />
+                <text class="centerBText">其他</text>
+                <text class="centerBNum">{{qitaKcal}}kcal</text>
+            </view>
+            <haha class="haha" nihao="{{0}}" bind:tap="changeBigCenterShow"></haha>
+        </view>
+        <view class="part centerBig" wx:if="{{bigCenterShow}}">
+            <view class="ifKong" wx:if="{{!zaocanList.length && !wucanList.length && !wancanList.length && !qitaList.length}}">
+                    <text class="ifKongText">空空如也~</text>
+            </view>
+            <haha class="hahaB" nihao="{{1}}" bind:tap="changeBigCenterShow"></haha>
+            <view class="centerBigItem" wx:if="{{zaocanList.length}}">
+                <view class="cBIT">
+                    <text class="cBITText">早餐</text>
+                    <text class="cBITCal">{{zaocanKcal}}kcal</text>
+                </view>
+                <view class="cBIB" wx:for="{{zaocanList}}" wx:key="index">
+                    <view class="cBIBItem">
+                        <image class="cBIBImg" src="{{item.img}}" />
+                        <view class="cBIBText">
+                            <text class="cBIBName">{{item.food}}</text>
+                            <text class="cBIBNum">{{item.num}}g</text>
+                        </view>
+                    </view>
+                    <text class="cBIBCal">{{item.kcal}}kcal</text>
+                </view>
+            </view>
+            <view class="centerBigItem" wx:if="{{wucanList.length}}">
+                <view class="cBIT">
+                    <text class="cBITText">午餐</text>
+                    <text class="cBITCal">{{wucanKcal}}kcal</text>
+                </view>
+                <view class="cBIB" wx:for="{{wucanList}}" wx:key="index">
+                    <view class="cBIBItem">
+                        <image class="cBIBImg" src="{{item.img}}" />
+                        <view class="cBIBText">
+                            <text class="cBIBName">{{item.food}}</text>
+                            <text class="cBIBNum">{{item.num}}g</text>
+                        </view>
+                    </view>
+                    <text class="cBIBCal">{{item.kcal}}kcal</text>
+                </view>
+            </view>
+            <view class="centerBigItem" wx:if="{{wancanList.length}}">
+                <view class="cBIT">
+                    <text class="cBITText">晚餐</text>
+                    <text class="cBITCal">{{wancanKcal}}kcal</text>
+                </view>
+                <view class="cBIB" wx:for="{{wancanList}}" wx:key="index">
+                    <view class="cBIBItem">
+                        <image class="cBIBImg" src="{{item.img}}" />
+                        <view class="cBIBText">
+                            <text class="cBIBName">{{item.food}}</text>
+                            <text class="cBIBNum">{{item.num}}g</text>
+                        </view>
+                    </view>
+                    <text class="cBIBCal">{{item.kcal}}kcal</text>
+                </view>
+            </view>
+            <view class="centerBigItem" wx:if="{{qitaList.length}}">
+                <view class="cBIT">
+                    <text class="cBITText">其他</text>
+                    <text class="cBITCal">{{qitaKcal}}kcal</text>
+                </view>
+                <view class="cBIB" wx:for="{{qitaList}}" wx:key="index">
+                    <view class="cBIBItem">
+                        <image class="cBIBImg" src="{{item.img}}" />
+                        <view class="cBIBText">
+                            <text class="cBIBName">{{item.food}}</text>
+                            <text class="cBIBNum">{{item.num}}g</text>
+                        </view>
+                    </view>
+                    <text class="cBIBCal">{{item.kcal}}kcal</text>
+                </view>
+            </view>
+        </view>
+        <image class="todayEat" src="/images/todayEat.png" bind:tap="toTodayEat"/>
+        <view class="bT">#健康小知识</view>
+        <view class="part bottom">
+          <swiper 
+            class="knowledge-swiper" 
+            indicator-dots="{{true}}" 
+            autoplay="{{true}}" 
+            interval="{{3000}}" 
+            duration="{{500}}"
+            circular="{{true}}"
+          >
+            <swiper-item 
+              wx:for="{{bottomList}}" 
+              wx:key="id"
+              bindtap="toKnowledgeDetail"
+              data-index="{{index}}"
+            >
+              <view class="swiper-item">
+                <image class="swiper-image" src="{{item.img}}" mode="aspectFill" />
+                <view class="swiper-text">{{item.text}}</view>
+              </view>
+            </swiper-item>
+          </swiper>
+        </view>
+    </scroll-view>
+</view>
+
+<!-- 登录提示弹窗 -->
+<view class="login-popup-overlay" wx:if="{{showLoginPopup}}" bindtap="closeLoginPopup">
+  <view class="login-popup" catchtap="stopPropagation">
+    <view class="login-popup-content">
+      <view class="login-icon">
+        <image src="/images/未登录的头像.jpg" mode="aspectFit" />
+      </view>
+      <view class="login-title">请先登录以获得最佳体验</view>
+      <view class="login-desc">登录后可享受个性化食谱推荐、健康数据记录等更多功能</view>
+    </view>
+    <view class="login-popup-actions">
+      <button class="login-btn" bindtap="goToLogin">去登录</button>
+    </view>
+  </view>
+</view>
+
+<!-- 健康信息填写提示弹窗 -->
+<view class="health-popup-overlay" wx:if="{{showHealthInfoPopup}}" bindtap="closeHealthInfoPopup">
+  <view class="health-popup" catchtap="stopPropagation">
+    <view class="health-popup-content">
+      <view class="health-icon">
+        <image src="/images/测评健康.png" mode="aspectFit" />
+      </view>
+      <view class="health-title">填写您的健康信息以获取个性化饮食方案</view>
+      <view class="health-desc">完善身高、体重等基本信息，我们将为您制定专属的健康饮食计划</view>
+    </view>
+    <view class="health-popup-actions">
+      <button class="health-btn" bindtap="goToHealthTest">前往填写</button>
+    </view>
+  </view>
+</view>

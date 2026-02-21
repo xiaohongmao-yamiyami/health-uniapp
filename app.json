@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/community/community",
+    "pages/commun/commun",
+    "pages/knowledge/knowledge",
+    "pages/todayEat/todayEat",
+    "pages/myInfo/myInfo",
+    "pages/myPages/myPages",
+    "pages/test/test",
+    "pages/logs/logs",
+    "pages/put/put",
+    "pages/login/login",
+    "pages/testHeath/testHealth",
+    "pages/record/record",
+    "pages/choosePlean/choosePlan",
+    "pages/search/search",
+    "pages/mySearched/mySearched",
+    "pages/foodInfo/foodInfo"
+  ],
+
+  "usingComponents": {
+    "navi-bar": "/components/navi-bar/navi-bar"
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "饮食健康小助手",
+    "navigationBarBackgroundColor": "#ffffff"
+  },
+  "tabBar": {
+    "custom": true,
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/myPages/myPages",
+        "text": "我的"
+      },
+      {
+        "pagePath": "pages/community/community",
+        "text": "社区"
+      },
+      {
+        "pagePath": "pages/search/search",
+        "text": "查询"
+      }
+    ]
+  },
+
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

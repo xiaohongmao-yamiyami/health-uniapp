@@ -1,0 +1,21 @@
+<view class="calendar-page">
+    <view class="calendar">
+        <view class="month-row">{{nowMonth}}月</view>
+        <view class="week-row">
+            <view class="week-item" wx:for="{{week}}" wx:key="index">{{item}}</view>
+        </view>
+        <view class="day-row" wx:for="{{totalDay}}" wx:for-item="item" wx:for-index="index" wx:key="index">
+            <view wx:for="{{item}}" wx:for-item="subItem" wx:for-index="subIndex" wx:key="subIndex"
+                class="day-item {{subItem.today?'day-today':''}}">
+                <text>{{subItem.day}}</text>
+            </view>
+        </view>
+        <view class="btn-row">
+            <text bindtap="changeDate" data-type="preYear">＜年</text>
+            <text bindtap="changeDate" data-type="preMonth">＜月</text>
+            <view>{{nowYear + "-" + (nowMonth >= 10? nowMonth : "0" + nowMonth)}}</view>
+            <text bindtap="changeDate" data-type="nextMonth">月＞</text>
+            <text bindtap="changeDate" data-type="nextYear">年＞</text>
+        </view>
+    </view>
+</view>

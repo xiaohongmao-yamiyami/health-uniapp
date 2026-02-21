@@ -1,0 +1,179 @@
+.container{
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	background-color: #eeeeee;
+}
+.box-top{
+	display: flex;
+	flex-direction: row;
+	width: 100%;
+	height: 250rpx;
+	background-color: white;
+	position: absolute;
+	top:0;
+	margin: auto;
+}
+.food-image{
+	width: 150rpx;
+	height: 150rpx;
+	margin: 50rpx;
+}
+.NoCollect,.collect{
+	width: 60rpx;
+	height: 60rpx;
+	margin: auto;
+}
+.text{
+	font-size: 34rpx;
+	margin: auto;
+}
+.box-collect{
+	display: flex;
+	flex-direction: column;
+	margin: auto;
+}
+.collect-text{
+	color: #929191;
+	font-size: 30rpx;
+}
+
+.title-box{
+	width: 150rpx;
+	height: 50rpx;
+	background-color: #39b864;
+	margin-top: 100rpx;
+	text-align: center;
+	margin-right: 500rpx;
+}
+.title{
+	font-size: 34rpx;
+	margin: auto;
+	color: white;
+}
+.nutrition-box,.mine-box{
+	width: 90%;
+	height: 500rpx;
+	background-color: white;
+	border-radius: 30rpx;
+	margin-bottom: 400rpx;
+	position: relative;
+	transition: height 0.3s ease;
+}
+
+.nutrition-box.expanded,.mine-box.expanded{
+	height: 700rpx;
+	overflow-y: auto;
+}
+.table{
+	display: flex;
+	flex-direction: column;
+}
+.tr1{
+	width: 85%;
+	background-color: #a1dd8d;
+	margin: auto;
+	display: flex;
+	flex-direction: row;
+	border-radius: 20rpx;
+	margin-top: 20rpx;
+}
+.th{
+	margin: auto;
+	color: white;
+	font-size: 34rpx;
+}
+.tr{
+	width: 90%;
+	margin: auto;
+	display: flex;
+	flex-direction: row;
+	border-bottom: 3rpx solid #a1dd8d;
+}
+.td{
+	margin: auto;
+	color: #929191;
+	margin-top: 50rpx;
+	font-size: 34rpx;
+}
+.content{
+	width: 100%;
+	margin-left:80rpx ;
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+	height: calc(100vh - 150rpx);
+	overflow-y: auto;
+	margin-top:60rpx ;
+}
+.box2,.box3,.box4{
+	margin-top: -300rpx;
+}
+.haha{
+	background-color: #a1dd8d;
+	margin-top: 300rpx;
+}
+.open{
+	width: 50rpx; 
+	background-color: #a1dd8d;
+	position: absolute;
+	bottom: 20rpx;
+	right: 20rpx;
+	padding-left:10rpx ;
+}
+.good-conent{
+	width: 90%;
+	height: 500rpx;
+	margin-right: 50rpx;
+	position: absolute;
+	background-color: #a1dd8d;
+	display: flex;
+	flex-direction: column;
+	margin: auto;
+	border-radius: 20rpx;
+}
+.good-text{
+	width: 90%;
+	color: white;
+	display:flex;
+	margin: auto;
+	margin-top: 50rpx;
+	font-size: 34rpx;
+}
+.box5{
+	margin-top: 600rpx;
+	width: 90%;
+	height: 500rpx;
+	background-color: #c0e6b3;
+	position: relative;
+}
+.hot-cook{
+	width: 90%;
+	margin: 20rpx;
+	color: white;
+	display: flex;
+	flex-direction: column;
+	position: absolute;
+	overflow-y: auto;
+	height: 400rpx;
+}
+.material,.cook-text,.way,.feature{
+	display: flex;
+	margin: 20rpx;
+}
+.way1,.way2{
+	display: flex;
+	flex-direction: column;
+}
+.button-box{
+	width: 90%;
+	margin-top: 50rpx;
+}
+.go-community{
+background-color: #39b864;
+}
+.go-cookBook{
+	margin-top: 30rpx;
+	background-color:#a1dd8d ;
+}

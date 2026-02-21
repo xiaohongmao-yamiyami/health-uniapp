@@ -1,0 +1,86 @@
+.black {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.putcontainer {
+  position: absolute;
+  bottom: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100px;
+  z-index: 100;
+  justify-content: space-around;
+}
+
+.putR {
+  border: #a1dd8d solid 7px;
+  border-radius: 20px 20px 20px 0px;
+  background-color: white;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 25px;
+  font-family: "youyuan";
+  font-weight: bolder;
+}
+
+.putL {
+  border: #a1dd8d solid 7px;
+  border-radius: 20px 20px 0px 20px;
+  background-color: white;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 25px;
+  font-family: "youyuan";
+  font-weight: bolder;
+}
+
+.naviBar {
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 80px;
+  background-color: #a1dd8d;
+  justify-content: space-around;
+  font-size: 25px;
+  font-weight: bolder;
+  font-family: "youyuan";
+  color: white;
+}
+
+.put {
+  border: #a1dd8d solid 10px;
+  border-radius: 50%;
+  background-color: white;
+  color: rgb(215, 215, 215);
+  margin-bottom: 30px;
+  height: 90px;
+  width: 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 100px;
+  font-weight: 100;
+}
+
+.putIcon {
+  padding-top: 10px;
+  height: 80%;
+  width: 80%;
+} 

@@ -1,0 +1,15 @@
+<view class="naviBar">
+    <view class="nav host" data-path="pages/index/index" bindtap="switchTab">首页</view>
+    <view class="nav search" data-path="pages/search/search" bindtap="switchTab">查询</view>
+    <view class="put" bindtap="toPut">
+        <!-- <image class="putIcon" src="/images/book.png" /> -->
+         记录
+    </view>
+    <view class="nav com" data-path="pages/community/community" bindtap="switchTab">社区</view>
+    <view class="nav mine" data-path="pages/myPages/myPages" bindtap="switchTab">我的</view>
+</view>
+<!-- <view class="black" hidden="{{isBlack}}" bindtap="switchBlack">我在这儿</view>
+<view class="putcontainer" hidden="{{!isBlack}}">
+    <view class="putL">记录</view>
+    <view class="putR">发布</view>
+</view>  -->

@@ -1,0 +1,172 @@
+<view class="container">
+ <view class="box-top">
+  <image src="{{foodImage}}" class="food-image"/>
+	<text class="text">{{foodName}}(100g)</text>
+	<view class="box-collect" bind:tap="onCollect">
+	<image wx:if="{{!isCollected}}" src="/images/未收藏.png" class="NoCollect"></image>
+	<image wx:if="{{isCollected}}" src="/images/收藏 -已收藏.png" class="collect"></image>
+	<text class="collect-text">{{isCollected ? '已收藏' : '收藏'}}</text>
+  </view>
+ </view>
+<scroll-view scroll-y="true" class="content">
+<view class="box1">
+ <view class="title-box">
+	   <text class="title">营养物</text>
+	</view>
+ <view class="nutrition-box {{nutritionExpanded ? 'expanded' : ''}}">
+   <view class="table">
+		<view class="tr1">
+				<view class="th">项目</view>
+				<view class="th">每100g的含量</view>
+		</view>
+		<view class="tr">
+		  <view class="td">能量</view>
+			<view class="td">{{nutritionData.energy || '300'}}kcal</view>
+		</view>
+		<view class="tr">
+		  <view class="td">蛋白质</view>
+			<view class="td">{{nutritionData.protein || '10'}}g</view>
+		</view>
+		<view class="tr">
+		  <view class="td">脂肪</view>
+			<view class="td">{{nutritionData.fat || '5'}}g</view>
+		</view>
+		<view class="tr">
+		  <view class="td">膳食纤维</view>
+			<view class="td">{{nutritionData.fiber || '2'}}g</view>
+		</view>
+		<view class="tr" wx:if="{{nutritionExpanded}}">
+		  <view class="td">碳水化合物</view>
+			<view class="td">{{nutritionData.carbohydrate || '50'}}g</view>
+		</view>
+		<view class="tr" wx:if="{{nutritionExpanded}}">
+		  <view class="td">水分</view>
+			<view class="td">{{nutritionData.water || '85'}}g</view>
+		</view>
+		<view class="tr" wx:if="{{nutritionExpanded}}">
+		  <view class="td">灰分</view>
+			<view class="td">{{nutritionData.ash || '0.3'}}g</view>
+		</view>
+	 </view>
+	 <haha class="open" nihao="{{nutritionExpanded ? 1 : 0}}" bind:tap="openNutritionInfo"></haha>
+ </view>
+</view>
+
+<view class="box2">
+ <view class="title-box">
+	   <text class="title">矿物质</text>
+	</view>
+ <view class="mine-box {{mineralExpanded ? 'expanded' : ''}}">
+   <view class="table">
+		<view class="tr1">
+				<view class="th">项目</view>
+				<view class="th">每100g的含量</view>
+		</view>
+		<view class="tr">
+		  <view class="td">钙</view>
+			<view class="td">{{nutritionData.calcium || '5'}}mg</view>
+		</view>
+		<view class="tr">
+		  <view class="td">磷</view>
+			<view class="td">{{nutritionData.phosphorus || '12'}}mg</view>
+		</view>
+		<view class="tr">
+		  <view class="td">铁</view>
+			<view class="td">{{nutritionData.iron || '0.1'}}mg</view>
+		</view>
+		<view class="tr">
+		  <view class="td">钾</view>
+			<view class="td">{{nutritionData.potassium || '119'}}mg</view>
+		</view>
+		<view class="tr" wx:if="{{mineralExpanded}}">
+		  <view class="td">钠</view>
+			<view class="td">{{nutritionData.sodium || '1'}}mg</view>
+		</view>
+		<view class="tr" wx:if="{{mineralExpanded}}">
+		  <view class="td">镁</view>
+			<view class="td">{{nutritionData.magnesium || '5'}}mg</view>
+		</view>
+		<view class="tr" wx:if="{{mineralExpanded}}">
+		  <view class="td">锌</view>
+			<view class="td">{{nutritionData.zinc || '0.04'}}mg</view>
+		</view>
+	 </view>
+	 <haha class="open" nihao="{{mineralExpanded ? 1 : 0}}" bind:tap="openMineralInfo"></haha>
+ </view>
+</view>
+
+<view class="box3">
+ <view class="title-box">
+	   <text class="title">维生素</text>
+	</view>
+ <view class="mine-box {{vitaminExpanded ? 'expanded' : ''}}">
+   <view class="table">
+		<view class="tr1">
+				<view class="th">项目</view>
+				<view class="th">每100g的含量</view>
+		</view>
+		<view class="tr">
+		  <view class="td">维生素A</view>
+			<view class="td">{{nutritionData.vitaminA || '3'}}μg</view>
+		</view>
+		<view class="tr">
+		  <view class="td">维生素B1</view>
+			<view class="td">{{nutritionData.vitaminB1 || '0.02'}}mg</view>
+		</view>
+		<view class="tr">
+		  <view class="td">维生素B2</view>
+			<view class="td">{{nutritionData.vitaminB2 || '0.02'}}mg</view>
+		</view>
+		<view class="tr">
+		  <view class="td">维生素C</view>
+			<view class="td">{{nutritionData.vitaminC || '4'}}mg</view>
+		</view>
+		<view class="tr" wx:if="{{vitaminExpanded}}">
+		  <view class="td">维生素E</view>
+			<view class="td">{{nutritionData.vitaminE || '0.11'}}mg</view>
+		</view>
+		<view class="tr" wx:if="{{vitaminExpanded}}">
+		  <view class="td">烟酸</view>
+			<view class="td">{{nutritionData.niacin || '0.1'}}mg</view>
+		</view>
+		<view class="tr" wx:if="{{vitaminExpanded}}">
+		  <view class="td">叶酸</view>
+			<view class="td">{{nutritionData.folate || '3'}}μg</view>
+		</view>
+	 </view>
+	 <haha class="open" nihao="{{vitaminExpanded ? 1 : 0}}" bind:tap="openVitaminInfo"></haha>
+ </view>
+</view>
+
+<view class="box4">
+	<view class="title-box" style="background-color:rgb(238, 238, 169);">
+	   <text class="title">健康益处</text>
+	</view>
+	<scroll-view scroll-y="true" class="good-conent">
+	  <text class="good-text" wx:for="{{healthBenefits}}" wx:key="index">{{index + 1}}. {{item}}</text>
+	</scroll-view>
+</view>
+
+
+<view class="box5">
+	<view class="title-box" style="background-color:turquoise;">
+	   <text class="title">推荐食谱</text>
+	</view>
+	<scroll-view scroll-y="true" class="hot-cook">
+	<view class="way1" wx:for="{{recipes}}" wx:key="index">
+		<text class="cook-text">{{index + 1}}. {{item.name}}</text>
+
+		<text class="material">材料：{{item.materials}}</text>
+
+		<text class="way">做法：{{item.method}}</text>
+		<text class="feature">特点：{{item.feature}}</text>
+   </view>
+	</scroll-view>
+</view>
+	<view class="button-box">
+		<button style="width: 600rpx;" class="go-community">去看看其他人怎么吃  GO！</button>
+		<button style="width: 600rpx;" class="go-cookBook">加入今天的食谱  GO!</button>
+	</view>
+</scroll-view>
+
+</view>

@@ -1,0 +1,95 @@
+.month-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20rpx;
+  font-size: 20px;
+  font-weight: 400;
+  color: #39b864;
+}
+
+.calendar-page {
+  width: 100%;
+  height: 100%;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.calendar {
+  border-radius: 30rpx;
+  background: #fff;
+  box-shadow: 0rpx 24rpx 38rpx rgba(60, 128, 209, 0.09);
+  box-sizing: border-box;
+  padding: 30rpx;
+}
+
+.btn-row {
+  height: 70rpx;
+  line-height: 70rpx;
+  font-size: 24rpx;
+  margin-bottom: 20rpx;
+  margin-top: 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 90rpx;
+}
+
+.btn-row text {
+  display: inline-block;
+  height: 30rpx;
+  text-align: center;
+  line-height: 30rpx;
+  padding: 5rpx 10rpx;
+  border-radius: 10rpx;
+  border: 1rpx solid #39b864;
+  color: #39b864;
+}
+
+.week-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.week-item {
+  flex: 1;
+  height: 50rpx;
+  text-align: center;
+  line-height: 50rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #666;
+}
+
+.day-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.day-item {
+  flex: 1;
+  height: 60rpx;
+  text-align: center;
+  line-height: 60rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #333;
+  border-radius: 50%;
+  box-sizing: border-box;
+  margin: 0 2rpx;
+}
+
+.day-item:empty {
+  color: transparent;
+}
+
+.day-today {
+  background: #a1dd8d;
+  color: #fff !important;
+}

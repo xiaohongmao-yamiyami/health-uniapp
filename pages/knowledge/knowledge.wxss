@@ -1,0 +1,56 @@
+/* pages/knowledge/knowledge.wxss */
+.knowledge-page {
+  min-height: 100vh;
+  background-color: #fff;
+  padding: 40rpx;
+}
+
+/* 文章标题 */
+.article-title {
+  margin-bottom: 40rpx;
+}
+
+.article-title text {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* 文章配图 */
+.article-image {
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+
+.article-image image {
+  width: 100%;
+  max-width: 600rpx;
+  height: 400rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 文章内容 */
+.article-content {
+  margin-bottom: 40rpx;
+}
+
+.article-content text {
+  font-size: 32rpx;
+  color: #333;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* 发布时间 */
+.publish-time {
+  border-top: 1px solid #eee;
+  padding-top: 20rpx;
+  text-align: center;
+}
+
+.publish-time text {
+  font-size: 24rpx;
+  color: #999;
+}

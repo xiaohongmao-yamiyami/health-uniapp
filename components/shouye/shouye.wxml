@@ -1,0 +1,15 @@
+<view class="background" hidden="isShowShowye"></view>
+<!-- <navi-bar></navi-bar> -->
+<view class="hostContainer" hidden="isShowZhuye">
+    <scroll-view scroll-y="true" class="content">
+        <view class="part top">nihao</view>
+        <view class="center">
+            <view class="part centerL">nihao</view>
+            <view class="part centerR">nihao</view>
+        </view>
+        <view class="centerB">
+            <image class="todayEat" src="/images/todayEat.png" />
+        </view>
+        <view class="part bottom">nihao</view>
+    </scroll-view>
+</view>

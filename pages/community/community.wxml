@@ -1,0 +1,76 @@
+<scroll-view class="container" scroll-y="true" enhanced="true" show-scrollbar="false" refresher-enabled="true" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onRefresh"> 
+	<input placeholder="请输入帖子标签" type="text" class="input" bindinput="onInputChange" value="{{inputTag}}"/>
+	<view class="box1">
+		<text class="title-hot">日常推荐</text>
+		<swiper class="image-hot" indicator-dots="{{true}}" autoplay="{{true}}" interval="{{3000}}" duration="{{500}}" bindchange="onSwiperChange">
+			<swiper-item wx:for="{{swiperList}}" wx:key="id">
+				<image src="{{item.image}}" mode="aspectFill"></image>
+			</swiper-item>
+		</swiper>
+	</view>
+	<button class="post" style="width: 90%;" bind:tap="onClickPost">走，我们也发布一个~</button>
+	<view class="box2">
+		<view style="position: relative;">
+			<text class="community-text">社区动态</text>
+			<button style="width: 180rpx;" class="kind-but" bindtap="showKindPopup">分类</button>
+		</view>
+		<text class="sreach-tip" style="margin-top: 30rpx;" wx:if="{{selectedTag !== ''}}">搜索：{{selectedTag}}</text>
+		<view class="community-box">
+			<view class="box2-1" wx:for="{{communityPosts}}" wx:key="id" bindtap="goToCommun" data-post="{{item}}">
+
+		<view class="image-box">
+			<!-- 多图片显示 -->
+			<swiper wx:if="{{item.type === 'images'}}" class="image-community" indicator-dots="{{true}}" autoplay="{{false}}" interval="{{2000}}" duration="{{500}}">
+				<swiper-item wx:for="{{item.media}}" wx:key="*this" wx:for-item="mediaItem">
+					<image src="{{mediaItem}}" mode="aspectFill"></image>
+				</swiper-item>
+			</swiper>
+			
+			<!-- 视频显示 -->
+			<video wx:elif="{{item.type === 'video'}}" class="image-community" src="{{item.media[0]}}" poster="{{item.cover}}" show-center-play-btn="{{false}}" show-play-btn="{{false}}" controls="{{false}}" object-fit="cover"></video>
+			
+			<view class="box-btn">
+			   <view class="like-box">
+			      <image src="{{item.isLiked ? '/images/喜欢.png' : '/images/未喜欢.png'}}" class="like" bind:tap="like" data-id="{{item.id}}" catchtap="like"></image>
+				  <text class="likeNum">{{item.likeCount}}</text>
+				</view>
+				<view class="collect-box">
+				  <image src="{{item.isCollected ? '/images/收藏 -已收藏.png' : '/images/未收藏.png'}}" class="collect" bind:tap="collect" data-id="{{item.id}}" catchtap="collect"></image>
+				  <text class="collectNum">{{item.collectCount}}</text>
+				</view>
+		    </view>
+		</view>
+
+			<text class="community-title">{{item.title}}</text>
+			<view class="tip-box">
+				<view class="tip" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag" wx:if="{{index < 3}}" data-tag="{{tag}}">
+					<text class="tip-text">{{tag}}</text>
+				</view>
+			</view>
+	   </view>
+	</view>
+
+	</view>
+</scroll-view>
+
+<!--全部分类的-->
+<view class="kind-pop" wx:if="{{showKindPop}}">
+	<view class="title-box">
+		<text class="kind-title">全部分类</text>
+		<text class="hide-pop" bindtap="hideKindPopup">×</text>
+    </view>
+
+	<view class="kind-box">
+		<view class="kind-tilte-box">
+			<view class="kind-title1 {{selectedCategory === '全部' ? 'active' : ''}}" data-name="全部" bindtap="selectCategory">全部</view>
+			<view class="kind-title1 {{selectedCategory === '食谱' ? 'active' : ''}}" data-name="食谱" bindtap="selectCategory">食谱</view>
+			<view class="kind-title1 {{selectedCategory === '日常' ? 'active' : ''}}" data-name="日常" bindtap="selectCategory">日常</view>
+			<view class="kind-title1 {{selectedCategory === '健身' ? 'active' : ''}}" data-name="健身" bindtap="selectCategory">健身</view>
+			<view class="kind-title1 {{selectedCategory === '科普' ? 'active' : ''}}" data-name="科普" bindtap="selectCategory">科普</view>
+			<view class="kind-title1 {{selectedCategory === '其他' ? 'active' : ''}}" data-name="其他" bindtap="selectCategory">其他</view>
+		</view>
+		<view class="kind-tip-box">
+			<text class="tip" wx:for="{{currentTags}}" wx:key="*this" data-tag="{{item}}" bindtap="selectTag">{{item}}</text>
+		</view>
+	</view>
+</view>

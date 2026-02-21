@@ -1,0 +1,39 @@
+<view class="publish-page">
+  <!-- 顶部操作栏 -->
+  <view class="top-bar">
+    <text class="cancel-btn" bindtap="onCancel">取消</text>
+    <text class="publish-btn" bindtap="onPublish" disabled="{{!canPublish}}">发表</text>
+  </view>
+  
+  <input class="title-input" placeholder="请输入食谱名称~" wx:if="{{selectedCategory == '食谱'}}" bindinput="onTitleInput" />
+  <textarea class="mood-input" placeholder="{{selectedTopicInfo!=''?'分享你的心情~':'请先选择话题'}}" bindinput="onMoodInput" disabled="{{selectedCategory!=''?false:true}}"></textarea>
+
+  <view class="image-list">
+    <block wx:for="{{selectedImages}}" wx:key="index">
+      <view class="image-item">
+        <image src="{{item}}" mode="aspectFill"></image>
+        <view class="delete-icon" bindtap="deleteImage" data-index="{{index}}">
+          <text>×</text>
+        </view>
+      </view>
+    </block>
+    <view class="add-image" bindtap="chooseImage" wx:if="{{selectedImages.length < 9}}">
+      <text>+</text>
+    </view>
+  </view>
+   <van-cell-group>
+    <van-cell title="话题选择" value="{{selectedTopicInfo}}" bindtap="openTopicPicker" is-link />
+    <van-cell title="食材选择" bindtap="toRecord" is-link wx:if="{{selectedCategory == '食谱'}}"/>
+  </van-cell-group>
+
+  <!-- 话题选择弹窗，使用 van-popup 和 van-tree-select -->
+  <van-popup show="{{topicPickerShow}}" position="bottom" bind:close="closeTopicPicker">
+    <van-tree-select
+      items="{{topicTreeData}}"
+      main-active-index="{{mainActiveIndex}}"
+      active-id="{{activeId}}"
+      bind:click-nav="onClickNav"
+      bind:click-item="onClickItem"
+    />
+  </van-popup>
+</view>

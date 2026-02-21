@@ -1,0 +1,460 @@
+/* pages/record/record.wxss */
+.record-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f7f8fa;
+  position: relative;
+}
+
+/* 顶部栏 */
+.top-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+  position: relative;
+  z-index: 100;
+}
+
+.meal-selector {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 20rpx;
+  background-color: #f7f8fa;
+  border-radius: 8rpx;
+  min-width: 120rpx;
+}
+
+.meal-text {
+  font-size: 28rpx;
+  color: #333;
+  margin-right: 10rpx;
+}
+
+.dropdown-arrow {
+  font-size: 20rpx;
+  color: #666;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #f7f8fa;
+  border-radius: 20rpx;
+  padding: 10rpx 20rpx;
+  margin-left: 20rpx;
+  flex: 1;
+}
+
+.search-icon {
+  width: 30rpx;
+  height: 30rpx;
+  margin-right: 10rpx;
+}
+
+.search-input {
+  font-size: 28rpx;
+  flex: 1;
+  background: transparent;
+}
+
+/* 餐次下拉菜单 */
+.meal-dropdown {
+  position: absolute;
+  top: 75rpx;
+  left: 35rpx;
+  background-color: #fff;
+  border: 1px solid #eee;
+  border-radius: 8rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  z-index: 200;
+  opacity: 0;
+  transform: translateY(-10rpx);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.meal-dropdown.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.meal-option {
+  padding: 20rpx 30rpx;
+  font-size: 28rpx;
+  color: #333;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.meal-option:last-child {
+  border-bottom: none;
+}
+
+.meal-option.active {
+  color: #a1dd8d;
+  background-color: #f8fdf6;
+}
+
+/* 主要内容区域 */
+.main-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.category-sidebar {
+  width: 200rpx;
+  background-color: #f7f8fa;
+  border-right: 1px solid #eee;
+}
+
+.nutrition {
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+  justify-content: center;
+  height: 100px;
+  width: 100%;
+  background-color: #a1dd8d;
+}
+
+.nutrition-text {
+  font-size: 15px;
+  color: white;
+}
+
+.category-item {
+  padding: 30rpx 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  position: relative;
+}
+
+.category-item.active {
+  background-color: #fff;
+  color: #a1dd8d;
+  font-weight: bold;
+}
+
+.category-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rpx;
+  background-color: #a1dd8d;
+}
+
+/* 右侧食物列表 */
+.food-list {
+  flex: 1;
+  background-color: #fff;
+  padding: 20rpx;
+}
+
+.food-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.food-item:last-child {
+  border-bottom: none;
+}
+
+.food-item .food-image {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-right: 20rpx;
+  background-color: #f5f5f5;
+}
+
+.food-item .food-image image {
+  width: 100%;
+  height: 100%;
+}
+
+.food-item .food-info {
+  flex: 1;
+}
+
+.food-item .food-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.food-item .food-kcal {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 底部栏 */
+.bottom-bar {
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #fff;
+  border-top: 1px solid #eee;
+}
+
+.calorie-info {
+  display: flex;
+  align-items: center;
+}
+
+.calorie-text {
+  font-size: 32rpx;
+  color: #333;
+  margin-right: 20rpx;
+}
+
+.food-count {
+  width: 40rpx;
+  height: 40rpx;
+  background-color: #a1dd8d;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 24rpx;
+}
+
+.confirm-btn {
+  background-color: #a1dd8d;
+  border: none;
+  color: #fff;
+  border-radius: 8rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+}
+
+/* 遮罩层 */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 食物详情弹窗 */
+.food-detail-popup {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border-radius: 20rpx 20rpx 0 0;
+  padding: 40rpx;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  z-index: 1001;
+}
+
+.overlay.show .food-detail-popup {
+  transform: translateY(0);
+}
+
+.food-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.food-image {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-right: 20rpx;
+  background-color: #f5f5f5;
+}
+
+.food-image image {
+  width: 100%;
+  height: 100%;
+}
+
+.food-details {
+  flex: 1;
+}
+
+.food-name {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.food-kcal {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.arrow-icon {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.weight-input-section {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.weight-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.weight-text {
+  font-size: 48rpx;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.calorie-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.input-section {
+  margin-bottom: 40rpx;
+}
+
+.input-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.weight-input {
+  width: 100%;
+  padding: 20rpx;
+  border: 1px solid #eee;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  background-color: #f9f9f9;
+}
+
+.action-section {
+  text-align: center;
+}
+
+.add-btn {
+  background-color: #a1dd8d;
+  border: none;
+  color: #fff;
+  border-radius: 8rpx;
+  padding: 20rpx 60rpx;
+  font-size: 28rpx;
+}
+
+/* 食物列表弹窗 */
+.food-list-popup {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border-radius: 20rpx 20rpx 0 0;
+  height: 70vh;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+}
+
+.overlay.show .food-list-popup {
+  transform: translateY(0);
+}
+
+.popup-header {
+  background-color: #a1dd8d;
+  color: #fff;
+  padding: 30rpx;
+  text-align: center;
+  border-radius: 20rpx 20rpx 0 0;
+}
+
+.header-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.food-list-scroll {
+  flex: 1;
+  padding: 20rpx;
+}
+
+.food-item-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #fff;
+  border-radius: 8rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.food-item-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.food-item-right {
+  display: flex;
+  align-items: center;
+}
+
+.food-calories {
+  font-size: 28rpx;
+  color: #a1dd8d;
+  font-weight: bold;
+  margin-right: 20rpx;
+}
+
+.delete-btn {
+  width: 40rpx;
+  height: 40rpx;
+  background-color: #ff4444;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.delete-icon {
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: bold;
+}

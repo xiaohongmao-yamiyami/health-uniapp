@@ -1,0 +1,15 @@
+<view class="naviBar">
+    <view class="nav host" bindtap="switchS">首页</view>
+    <view class="nav search" bind:tap="search">查询</view>
+    <view class="put" bindtap="switchBlack">
+        <!-- <image class="putIcon" src="/images/book.png" /> -->
+         +
+    </view>
+    <view class="nav com" bind:tap="community">社区</view>
+    <view class="nav mine" bind:tap="my">我的</view>
+</view>
+<view class="black" hidden="{{!isBlack}}" bindtap="switchBlack"></view>
+<view class="putcontainer" hidden="{{!isBlack}}">
+    <view class="putL">记录</view>
+    <view class="putR">发布</view>
+</view> 

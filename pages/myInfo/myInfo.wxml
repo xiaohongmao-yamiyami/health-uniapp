@@ -1,0 +1,45 @@
+<view class="container">
+
+  <view class="body-container">
+   <view class="body-box1">
+   <image class="user-image" src="{{avatarUrl?avatarUrl:'/images/未登录的头像.jpg'}}"></image>
+   <text class="change-image" bindtap="change">修改头像</text>
+   <image class="enter-log1" src="/images/灰色箭头.png" bindtap="change"></image>
+   </view>
+   <text class="user-id">用户ID：~~</text>
+ 
+
+  <van-cell-group>
+ <van-cell title="昵称" value="{{nickName||'~~'}}" is-link size="large" bindtap="onNickNameClick"/>
+ <van-cell title="性别" value="{{sex||'~'}}" is-link size="large" bindtap="onSexClick"/>
+ <picker mode="date" value="{{birthday}}" bindchange="onDateChange">
+   <van-cell title="生日" value="{{birthday || '未设置'}}" is-link size="large">
+   </van-cell>
+ </picker>
+</van-cell-group>
+</view>
+  <!-- <button class="save" bind:tap="onSaveClick">保存</button> -->
+</view>
+
+<view class="changeName-pop" wx:if="{{showChangeNamePop}}">
+ <input class="input" type="text" placeholder="请输入昵称(最多9个字符)" value="{{newNickName}}" bindinput="onNickNameInput"/>
+ <button class="Yes-input" bindtap="onConfirmNickName">确定</button>
+ <button class="cancel-input" bindtap="onCancelNickName">取消</button>
+</view>
+
+<view class="changeSex-pop" wx:if="{{showChangeSexPop}}">
+ <button class="women {{selectedSex === '女' ? 'selected' : ''}}" style="width: 350px;" bind:tap="womenClick">女</button>
+ <button class="man {{selectedSex === '男' ? 'selected' : ''}}" style="width: 350px;" bind:tap="menClick">男</button>
+ <button class="yes-sex" style="width: 350px;" bindtap="yesSexClick">确定</button>
+ <button class="no-sex" style="width: 350px;" bind:tap="noSexClick">取消</button>
+</view>
+
+<!-- <view class="selectDay-pop" wx:if="{{showChangeDayPop}}">
+ <picker mode="date" value="{{currentDate}}" bindchange="onDateChange">
+   <view style="padding: 20rpx; text-align: center;" bind:tap="hideDay">点击选择日期：{{currentDate}}</view>
+   <view class="button-box">
+   <button class="no-day" bindtap="noDay">取消</button>
+   <button class="yes-day" bindtap="yesDay">确认</button>
+ </view>
+ </picker>
+</view> -->

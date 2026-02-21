@@ -1,0 +1,10 @@
+.moree {
+  /* background-color: #39b864; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  width: 20px;
+  height: 10px;
+  font-size: 10px;
+}

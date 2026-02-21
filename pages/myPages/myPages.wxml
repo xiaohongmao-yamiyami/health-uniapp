@@ -1,0 +1,110 @@
+ <scroll-view scroll-y="true" class="scrollable-content"> 
+    <navi-bar class="navi-bar"></navi-bar>
+    <view id="mine">
+      <view class="head">
+        <!--通知-->
+        <!-- <van-notice-bar color="#fffff" background= left-icon="volum-o" text="健康小助手致力于帮助人民的健康！！！"/> -->
+        <view class="head-box1">
+       <image src="{{avatarUrl?avatarUrl:'/images/未登录的头像.jpg'}}" class="image"></image>
+        <button class="login" wx:if="{{!nickName}}" bindtap="onLogin">请登录/注册</button>
+        <view class="login" wx:elif="{{nickName}}">{{nickName.length>9?nickName.substring(0,9):nickName}}</view>
+
+        <image class="image-a" src="/images/arrow-forward.png" bindtap="info"></image>
+        </view>
+        <view class="line"></view>
+        <view class="line-box">
+          <text class="text1">当前体重{{currentWeight}}kg</text>
+          <view class="line1"></view>
+          <text class="text2">目标体重：{{targetWeight}}kg</text>
+          <view class="line2"></view>
+          <text class="text3">MBI:{{bmi}}</text>
+        </view>
+      </view>
+      <!--中间-->
+      <view class="body">
+        <view class="body-box-context">
+          <view class="box1" bind:tap="showDevelopingTip">
+            <image class="published-log" src="/images/我的发布.png"></image>
+            <text class="published-text" bind:tap="showDevelopingTip">我的发布</text>
+          </view>
+          <view class="box2" bind:tap="showDevelopingTip">
+            <image class="history-log" src="/images/历史记录.png"></image>
+            <text class="history-text" bind:tap="showDevelopingTip">历史记录</text>
+          </view>
+          <view class="box3" bind:tap="showDevelopingTip">
+            <image class="like-log" src="/images/喜欢.png"></image>
+            <text class="like-text" bind:tap="showDevelopingTip">我的喜欢</text>
+          </view>
+          <view class="box4" bind:tap="showDevelopingTip">
+            <image class="collect-log" src="/images/收藏 -已收藏.png"></image>
+            <text class="collect-text" bind:tap="showDevelopingTip">我的收藏</text>
+          </view>
+        </view>
+      </view>
+      <!-- <view class="body-box-context2">
+        <view class="box-health">
+          <image class="test-log" src="/images/测评健康.png"></image>
+          <text class="test-text">健康测评</text>
+          <image class="enter-log1" src="/images/灰色箭头.png"></image>
+        </view>
+        <view class="line-box-health"></view>
+        <view class="box-health">
+          <image class="eatingPlan-log" src="/images/文件-计划.png"></image>
+          <text class="eatingPlan-text">饮食计划</text>
+          <image class="enter-log2" src="/images/灰色箭头.png"></image>
+        </view>
+      </view>
+
+      <view class="body-box-context3">
+        <image class="set-log" src="/images/设置 (1).png"></image>
+        <text class="set-text">我的设置</text>
+        <image class="enter-log3" src="/images/灰色箭头.png"></image>
+      </view>
+      <view class="body-box-context4">
+        <view class="box-login">
+          <image class="change-log" src="/images/切换账号.png"></image>
+          <text class="change-text">切换账号</text>
+          <image class="enter-log4" src="/images/灰色箭头.png"></image>
+        </view>
+        <view class="line-box-login"></view>
+        <view class="box-login">
+          <image class="exit-log" src="/images/退出登录.png"></image>
+          <text class="exit-text">退出登录</text>
+          <image class="enter-log5" src="/images/灰色箭头.png"></image>
+        </view>
+      </view> -->
+      <view class="group1">
+      <van-cell-group>
+        <van-cell icon="/images/测评健康.png" title="健康测评" is-link size="large" bind:tap="onHeathClick"/>
+        <van-cell icon="/images/文件-计划.png" title="饮食计划" is-link size="large" bind:tap="onChoosePlanClick"/>
+      </van-cell-group>
+    </view>
+    <view class="group2">
+      <van-cell-group>
+        <van-cell icon="/images/设置 (1).png" title="我的设置" is-link size="large" bind:tap="showDevelopingTip"/>
+      </van-cell-group>
+    </view>
+    <view class="group3">
+      <van-cell-group>
+        <van-cell icon="/images/切换账号.png" title="切换账号" is-link size="large"/>
+        <van-cell icon="/images/退出登录.png" title="退出登录" is-link size="large" bind:tap="onLogout"/>
+      </van-cell-group>
+    </view>
+    </view>
+  </scroll-view>
+
+<!-- 健康信息填写提示弹窗 -->
+<view class="health-popup-overlay" wx:if="{{showHealthInfoPopup}}" bindtap="closeHealthInfoPopup">
+  <view class="health-popup" catchtap="stopPropagation">
+    <view class="health-popup-content">
+      <view class="health-icon">
+        <image src="/images/测评健康.png" mode="aspectFit" />
+      </view>
+      <view class="health-title">填写您的健康信息以获取个性化饮食方案</view>
+      <view class="health-desc">完善身高、体重等基本信息，我们将为您制定专属的健康饮食计划</view>
+    </view>
+    <view class="health-popup-actions">
+      <button class="health-btn" bindtap="goToHealthTest">前往填写</button>
+    </view>
+  </view>
+</view>
